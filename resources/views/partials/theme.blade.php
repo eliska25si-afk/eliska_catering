@@ -62,7 +62,7 @@
         --bs-btn-bg: #e2e8f0; --bs-btn-border-color: #e2e8f0; --bs-btn-color: #334155;
         --bs-btn-hover-bg: #cbd5e1; --bs-btn-hover-border-color: #cbd5e1; --bs-btn-hover-color: #0f172a;
     }
-    .btn-warning { --bs-btn-bg: var(--orange); --bs-btn-border-color: var(--orange); --bs-btn-hover-bg: #d97706; --bs-btn-hover-border-color: #d97706; --bs-btn-color: #fff; --bs-btn-hover-color: #fff; }
+    .btn-warning { --bs-btn-bg: #f59e0b; --bs-btn-border-color: #f59e0b; --bs-btn-hover-bg: #d97706; --bs-btn-hover-border-color: #d97706; --bs-btn-color: #fff; --bs-btn-hover-color: #fff; }
 
     /* ---------- Form ---------- */
     .form-label { font-weight: 500; color: var(--navy); }
@@ -90,3 +90,4 @@
 
     footer.app-footer { color: #64748b; font-size: .85rem; }
 </style>
+

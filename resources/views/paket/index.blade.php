@@ -18,6 +18,7 @@
 
         <tr>
             <th>No</th>
+            <th>Gambar</th>
             <th>Nama Paket</th>
             <th>Jenis</th>
             <th>Harga</th>
@@ -35,6 +36,18 @@
 
                 <td>
                     {{ $loop->iteration }}
+                </td>
+
+                <td>
+                    @if($paket->images->count())
+                        <img src="{{ $paket->images->first()->url() }}" alt="{{ $paket->nama_paket }}"
+                             style="width:70px;height:70px;object-fit:cover;border-radius:8px;">
+                        @if($paket->images->count() > 1)
+                            <span class="badge bg-secondary">+{{ $paket->images->count() - 1 }}</span>
+                        @endif
+                    @else
+                        <span class="text-muted small">-</span>
+                    @endif
                 </td>
 
                 <td>
@@ -86,7 +99,7 @@
 
             <tr>
 
-                <td colspan="6"
+                <td colspan="7"
                     class="text-center">
 
                     Belum ada data paket catering.

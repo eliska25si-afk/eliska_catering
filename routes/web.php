@@ -11,10 +11,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleController;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\GuestController;
 
 Route::get('/pcr', function () {
     return 'hallo selamat datang di pcr!';
@@ -56,9 +54,10 @@ Route::get('/admin', function () {
     return redirect()->route('dashboard');
 })->middleware(['auth', 'role:admin']);
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Halaman guest: menampilkan data menu (produk) + gambarnya
+Route::get('/', [GuestController::class, 'home'])->name('home');
+Route::get('/katalog/{menu}', [GuestController::class, 'show'])->name('katalog.show');
+Route::get('/katalog-paket/{paket}', [GuestController::class, 'showPaket'])->name('katalog.paket.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -95,13 +94,20 @@ Route::middleware('auth')->group(function () {
     // Dashboard: bisa diakses semua role (isi berbeda sesuai role)
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Profil: update / hapus foto profil (SINGLE UPLOAD)
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/photo', [ProfileController::class, 'updatePhoto'])->name('profile.photo.update');
+    Route::delete('/profile/photo', [ProfileController::class, 'destroyPhoto'])->name('profile.photo.destroy');
+
     // Khusus ADMIN: kelola data
     Route::middleware('role:admin')->group(function () {
         Route::resource('pelanggan', PelangganController::class);
         Route::resource('paket', PaketCateringController::class);
         Route::resource('menu', MenuMakananController::class);
+        Route::delete('menu-images/{image}', [MenuMakananController::class, 'destroyImage'])->name('menu.images.destroy');
         Route::resource('users', UserController::class)->except('show');
         Route::resource('pesanan', PesananController::class)->except('show');
         Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
     });
 });
+

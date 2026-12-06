@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class MenuMakanan extends Model
 {
@@ -12,4 +13,10 @@ class MenuMakanan extends Model
         'harga',
         'deskripsi'
     ];
+
+    // Satu menu memiliki banyak gambar (Multiple Upload)
+    public function images(): HasMany
+    {
+        return $this->hasMany(MenuImage::class, 'menu_makanan_id');
+    }
 }

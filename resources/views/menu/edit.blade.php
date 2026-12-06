@@ -7,100 +7,15 @@
 
 <div class="card mt-3">
     <div class="card-body">
-
-        <form action="{{ route('menu.update', $menu) }}"
-              method="POST">
-
+        <form action="{{ route('menu.update', $menu) }}" method="POST" enctype="multipart/form-data">
             @csrf
-
             @method('PUT')
 
-            <div class="mb-3">
+            @include('menu._form')
 
-                <label class="form-label">
-                    Nama Menu
-                </label>
-
-                <input type="text"
-                       name="nama_menu"
-                       class="form-control"
-                       value="{{ old('nama_menu', $menu->nama_menu) }}">
-
-            </div>
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Kategori
-                </label>
-
-                <select name="kategori"
-                        class="form-control">
-
-                    <option value="">
-                        -- Pilih Kategori --
-                    </option>
-
-                    <option value="Makanan"
-                        {{ old('kategori', $menu->kategori) == 'Makanan' ? 'selected' : '' }}>
-                        Makanan
-                    </option>
-
-                    <option value="Minuman"
-                        {{ old('kategori', $menu->kategori) == 'Minuman' ? 'selected' : '' }}>
-                        Minuman
-                    </option>
-
-                    <option value="Snack"
-                        {{ old('kategori', $menu->kategori) == 'Snack' ? 'selected' : '' }}>
-                        Snack
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Harga
-                </label>
-
-                <input type="number"
-                       name="harga"
-                       class="form-control"
-                       value="{{ old('harga', $menu->harga) }}">
-
-            </div>
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Deskripsi
-                </label>
-
-                <textarea name="deskripsi"
-                          class="form-control"
-                          rows="4">{{ old('deskripsi', $menu->deskripsi) }}</textarea>
-
-            </div>
-
-            <button type="submit"
-                    class="btn btn-success">
-
-                Update
-
-            </button>
-
-            <a href="{{ route('menu.index') }}"
-               class="btn btn-secondary">
-
-                Kembali
-
-            </a>
-
+            <button type="submit" class="btn btn-success">Update</button>
+            <a href="{{ route('menu.index') }}" class="btn btn-secondary">Kembali</a>
         </form>
-
     </div>
 </div>
 @endsection

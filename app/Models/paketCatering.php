@@ -14,6 +14,12 @@ class PaketCatering extends Model
         'deskripsi'
     ];
 
+    // Satu paket memiliki banyak gambar (Multiple Upload)
+    public function images(): HasMany
+    {
+        return $this->hasMany(PaketImage::class, 'paket_catering_id');
+    }
+
     public function pesanans(): HasMany
     {
         return $this->hasMany(Pesanan::class, 'paket_catering_id');

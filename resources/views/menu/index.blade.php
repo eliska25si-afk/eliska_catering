@@ -19,6 +19,7 @@
         <tr>
 
             <th>No</th>
+            <th>Gambar</th>
             <th>Nama Menu</th>
             <th>Kategori</th>
             <th>Harga</th>
@@ -37,6 +38,18 @@
 
                 <td>
                     {{ $loop->iteration }}
+                </td>
+
+                <td>
+                    @if($menu->images->count())
+                        <img src="{{ $menu->images->first()->url() }}" alt="{{ $menu->nama_menu }}"
+                             style="width:70px;height:70px;object-fit:cover;border-radius:8px;">
+                        @if($menu->images->count() > 1)
+                            <span class="badge bg-secondary">+{{ $menu->images->count() - 1 }}</span>
+                        @endif
+                    @else
+                        <span class="text-muted small">-</span>
+                    @endif
                 </td>
 
                 <td>
@@ -90,7 +103,7 @@
 
             <tr>
 
-                <td colspan="6"
+                <td colspan="7"
                     class="text-center">
 
                     Belum ada data menu makanan.

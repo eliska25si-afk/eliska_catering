@@ -46,8 +46,15 @@
 
         {{-- Nama user + nama role + tombol Logout --}}
         <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
-            <i class="bi bi-person-circle text-white fs-5"></i>
-            <span class="text-white">{{ auth()->user()->name }}</span>
+            <a href="{{ route('profile.edit') }}" class="d-flex align-items-center gap-2 text-decoration-none">
+                @if(auth()->user()->photoUrl())
+                    <img src="{{ auth()->user()->photoUrl() }}" alt="Foto profil"
+                         class="rounded-circle" style="width:32px;height:32px;object-fit:cover;">
+                @else
+                    <i class="bi bi-person-circle text-white fs-5"></i>
+                @endif
+                <span class="text-white">{{ auth()->user()->name }}</span>
+            </a>
             <span class="badge {{ auth()->user()->isAdmin() ? 'bg-warning text-dark' : 'bg-info text-dark' }}">
                 {{ auth()->user()->roleLabel() }}
             </span>

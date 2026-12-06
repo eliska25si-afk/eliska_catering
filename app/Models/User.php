@@ -9,8 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['name', 'email', 'password', 'role', 'google_id', 'avatar'])]
+#[Fillable(['name', 'email', 'password', 'role', 'google_id', 'avatar', 'photo'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -23,6 +24,16 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;
+    }
+
+    // URL foto profil: prioritas foto upload, lalu avatar Google, jika tidak ada -> null
+    public function photoUrl(): ?string
+    {
+        if ($this->photo) {
+            return Storage::disk('public')->url($this->photo);
+        }
+
+        return $this->avatar ?: null;
     }
 
     public function roleLabel(): string
