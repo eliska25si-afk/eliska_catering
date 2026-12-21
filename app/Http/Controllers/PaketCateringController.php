@@ -99,6 +99,20 @@ class PaketCateringController extends Controller
             ->with('success', 'Paket catering berhasil dihapus.');
     }
 
+    // tombol "Tambah Foto" di tabel data
+    public function storeImages(Request $request, PaketCatering $paket)
+    {
+        $request->validate([
+            'images'   => 'required|array|max:5',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        $this->saveImages($request, $paket);
+
+        // foto yang baru diupload jadi gambar utama (lihat fotoUrl)
+        return redirect()->route('paket.index')->with('success', 'Foto berhasil ditambahkan.');
+    }
+
     private function saveImages(Request $request, PaketCatering $paket): void
     {
         if (!$request->hasFile('images')) {

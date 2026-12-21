@@ -11,11 +11,11 @@
     <style>
         body.auth-body {
             display: flex; align-items: center; min-height: 100vh; padding: 1.5rem 0;
-            background: linear-gradient(135deg, #0b2a5b 0%, #1d4ed8 55%, #3b82f6 100%) fixed;
+            background: linear-gradient(135deg, #4a1d12 0%, #c2321f 55%, #e85d2a 100%) fixed;
         }
         .auth-shell { max-width: 900px; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,.35); }
         .auth-side {
-            background: linear-gradient(160deg, rgba(11,42,91,.80), rgba(29,78,216,.70)),
+            background: linear-gradient(160deg, rgba(74,29,18,.80), rgba(194,50,31,.70)),
                         url('{{ asset('catering-services-website-template/img/background-site.jpg') }}') center/cover;
             color: #fff; padding: 2.5rem;
         }

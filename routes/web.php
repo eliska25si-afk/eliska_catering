@@ -13,6 +13,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\GuestController;
+use App\Http\Controllers\KontakController;
+use App\Http\Controllers\OrderController;
 
 Route::get('/pcr', function () {
     return 'hallo selamat datang di pcr!';
@@ -59,6 +61,10 @@ Route::get('/', [GuestController::class, 'home'])->name('home');
 Route::get('/katalog/{menu}', [GuestController::class, 'show'])->name('katalog.show');
 Route::get('/katalog-paket/{paket}', [GuestController::class, 'showPaket'])->name('katalog.paket.show');
 
+// Halaman Kontak (guest) -> kirim email ke admin; throttle: maks 5 kiriman / menit
+Route::get('/kontak', [KontakController::class, 'show'])->name('kontak.show');
+Route::post('/kontak', [KontakController::class, 'send'])->middleware('throttle:5,1')->name('kontak.send');
+
 /*
 |--------------------------------------------------------------------------
 | AUTHENTICATION  (hanya untuk tamu / belum login)
@@ -99,15 +105,23 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/photo', [ProfileController::class, 'updatePhoto'])->name('profile.photo.update');
     Route::delete('/profile/photo', [ProfileController::class, 'destroyPhoto'])->name('profile.photo.destroy');
 
+    // Pesan makanan + struk (semua user yang login)
+    Route::get('/pesan', [OrderController::class, 'create'])->name('order.create');
+    Route::post('/pesan', [OrderController::class, 'store'])->name('order.store');
+    Route::get('/pesanan-saya', [OrderController::class, 'index'])->name('order.index');
+    Route::get('/struk/{order}', [OrderController::class, 'struk'])->name('order.struk');
+
     // Khusus ADMIN: kelola data
     Route::middleware('role:admin')->group(function () {
         Route::resource('pelanggan', PelangganController::class);
         Route::resource('paket', PaketCateringController::class);
+        Route::post('paket/{paket}/images', [PaketCateringController::class, 'storeImages'])->name('paket.images.store');
         Route::resource('menu', MenuMakananController::class);
+        Route::post('menu/{menu}/images', [MenuMakananController::class, 'storeImages'])->name('menu.images.store');
         Route::delete('menu-images/{image}', [MenuMakananController::class, 'destroyImage'])->name('menu.images.destroy');
         Route::resource('users', UserController::class)->except('show');
         Route::resource('pesanan', PesananController::class)->except('show');
         Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
     });
-});
+}); 
 

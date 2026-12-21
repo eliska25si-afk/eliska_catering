@@ -11,7 +11,7 @@
     <label class="form-label">Jenis</label>
     <select name="jenis" class="form-control">
         <option value="">-- Pilih Jenis --</option>
-        @foreach(['Harian', 'Mingguan', 'Acara'] as $j)
+        @foreach(array_unique(array_filter(['Paket Makanan', 'Paket Minuman', 'Paket Snack', 'Paket Komplit', 'Harian', 'Mingguan', 'Acara', old('jenis', $p?->jenis)])) as $j)
             <option value="{{ $j }}" {{ old('jenis', $p?->jenis) == $j ? 'selected' : '' }}>{{ $j }}</option>
         @endforeach
     </select>

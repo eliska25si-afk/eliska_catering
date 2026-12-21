@@ -12,6 +12,10 @@
 
 </a>
 
+@if($errors->any())
+    <div class="alert alert-danger">{{ $errors->first() }}</div>
+@endif
+
 <table class="table table-bordered table-striped">
 
     <thead class="table-dark">
@@ -39,15 +43,20 @@
                 </td>
 
                 <td>
-                    @if($paket->images->count())
-                        <img src="{{ $paket->images->first()->url() }}" alt="{{ $paket->nama_paket }}"
-                             style="width:70px;height:70px;object-fit:cover;border-radius:8px;">
-                        @if($paket->images->count() > 1)
-                            <span class="badge bg-secondary">+{{ $paket->images->count() - 1 }}</span>
-                        @endif
-                    @else
-                        <span class="text-muted small">-</span>
+                    <img src="{{ $paket->fotoUrl() }}" alt="{{ $paket->nama_paket }}"
+                         style="width:70px;height:70px;object-fit:cover;border-radius:8px;">
+                    @if($paket->images->count() > 1)
+                        <span class="badge bg-secondary">+{{ $paket->images->count() - 1 }}</span>
                     @endif
+                    <form action="{{ route('paket.images.store', $paket) }}" method="POST"
+                          enctype="multipart/form-data" class="mt-1">
+                        @csrf
+                        <label class="btn btn-outline-primary btn-sm">
+                            + Tambah Foto
+                            <input type="file" name="images[]" accept="image/png,image/jpeg,image/webp"
+                                   multiple hidden onchange="this.form.submit()">
+                        </label>
+                    </form>
                 </td>
 
                 <td>

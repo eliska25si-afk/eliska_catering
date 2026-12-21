@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Eliska Catering</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    @include('partials.theme')
 </head>
 <body class="bg-light">
-<nav class="navbar navbar-dark bg-dark px-3">
+<nav class="navbar navbar-dark app-nav px-3">
     <a class="navbar-brand" href="{{ route('home') }}">Eliska Catering</a>
     <div>
         @auth
@@ -25,13 +26,8 @@
         @forelse($pakets as $paket)
             <div class="col-md-4 col-lg-3">
                 <div class="card h-100 shadow-sm">
-                    @if($paket->images->count())
-                        <img src="{{ $paket->images->first()->url() }}" class="card-img-top"
-                             style="height:180px;object-fit:cover;" alt="{{ $paket->nama_paket }}">
-                    @else
-                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
-                             style="height:180px;">Belum ada gambar</div>
-                    @endif
+                    <img src="{{ $paket->fotoUrl() }}" class="card-img-top"
+                         style="height:180px;object-fit:cover;" alt="{{ $paket->nama_paket }}">
                     <div class="card-body">
                         <span class="badge bg-info text-dark">{{ $paket->jenis }}</span>
                         <h5 class="card-title mt-2">{{ $paket->nama_paket }}</h5>
@@ -55,13 +51,8 @@
             <div class="col-md-4 col-lg-3">
                 <div class="card h-100 shadow-sm">
                     {{-- tampilkan gambar pertama; jika belum ada gambar -> placeholder --}}
-                    @if($menu->images->count())
-                        <img src="{{ $menu->images->first()->url() }}" class="card-img-top"
-                             style="height:180px;object-fit:cover;" alt="{{ $menu->nama_menu }}">
-                    @else
-                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
-                             style="height:180px;">Belum ada gambar</div>
-                    @endif
+                    <img src="{{ $menu->fotoUrl() }}" class="card-img-top"
+                         style="height:180px;object-fit:cover;" alt="{{ $menu->nama_menu }}">
                     <div class="card-body">
                         <span class="badge bg-warning text-dark">{{ $menu->kategori }}</span>
                         <h5 class="card-title mt-2">{{ $menu->nama_menu }}</h5>

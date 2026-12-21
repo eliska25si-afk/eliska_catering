@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $menu->nama_menu }} - Eliska Catering</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    @include('partials.theme')
 </head>
 <body class="bg-light">
-<nav class="navbar navbar-dark bg-dark px-3">
+<nav class="navbar navbar-dark app-nav px-3">
     <a class="navbar-brand" href="{{ route('home') }}">Eliska Catering</a>
 </nav>
 
@@ -39,8 +40,8 @@
                     @endif
                 </div>
             @else
-                <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded"
-                     style="height:380px;">Belum ada gambar</div>
+                <img src="{{ $menu->fotoUrl() }}" class="d-block w-100 rounded shadow-sm"
+                     style="height:380px;object-fit:cover;" alt="{{ $menu->nama_menu }}">
             @endif
         </div>
 

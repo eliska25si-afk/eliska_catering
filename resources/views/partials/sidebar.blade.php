@@ -15,6 +15,15 @@
                    href="{{ route('dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
             </li>
 
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('order.create') ? 'active' : '' }}"
+                   href="{{ route('order.create') }}"><i class="bi bi-cart-plus"></i> Pesan Makanan</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('order.index', 'order.struk') ? 'active' : '' }}"
+                   href="{{ route('order.index') }}"><i class="bi bi-receipt-cutoff"></i> {{ auth()->user()->isAdmin() ? 'Order Makanan' : 'Pesanan Saya' }}</a>
+            </li>
+
             {{-- Menu pengelolaan data: hanya untuk Admin --}}
             @if(auth()->user()->isAdmin())
                 <li class="nav-item">

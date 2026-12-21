@@ -4,21 +4,21 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <style>
     :root {
-        --navy: #0b2a5b;
-        --blue: #1d4ed8;
-        --blue-dark: #1e40af;
-        --sky: #eaf2ff;
-        --orange: #fffcf8;
-        --bs-primary: #1d4ed8;
-        --bs-primary-rgb: 29, 78, 216;
-        --bs-link-color: #1d4ed8;
-        --bs-link-hover-color: #1e40af;
+        --navy: #4a1d12;
+        --blue: #c2321f;
+        --blue-dark: #9f2617;
+        --sky: #fff0dc;
+        --orange: #ffd166;
+        --bs-primary: #c2321f;
+        --bs-primary-rgb: 194, 50, 31;
+        --bs-link-color: #c2321f;
+        --bs-link-hover-color: #9f2617;
         --bs-body-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
 
     body {
         font-family: var(--bs-body-font-family);
-        background: linear-gradient(180deg, #dbe9ff 0, #f4f8ff 280px, #f4f8ff 100%) fixed;
+        background: linear-gradient(180deg, #ffe3bd 0, #fffaf3 280px, #fffaf3 100%) fixed;
         color: #1e293b;
         min-height: 100vh;
     }
@@ -26,7 +26,7 @@
     /* ---------- Navbar ---------- */
     .app-nav {
         background: linear-gradient(90deg, var(--navy), var(--blue));
-        box-shadow: 0 4px 18px rgba(11, 42, 91, .25);
+        box-shadow: 0 4px 18px rgba(74, 29, 18, .25);
     }
     .app-nav .navbar-brand { font-weight: 700; letter-spacing: .3px; }
     .app-nav .navbar-brand i { color: var(--orange); }
@@ -45,7 +45,7 @@
     /* ---------- Card ---------- */
     .card {
         border: 0; border-radius: 1rem;
-        box-shadow: 0 4px 18px rgba(29, 78, 216, .08);
+        box-shadow: 0 4px 18px rgba(194, 50, 31, .08);
     }
 
     /* ---------- Tombol ---------- */
@@ -56,33 +56,33 @@
         --bs-btn-hover-bg: var(--blue-dark); --bs-btn-hover-border-color: var(--blue-dark);
         --bs-btn-active-bg: var(--navy); --bs-btn-active-border-color: var(--navy);
         --bs-btn-disabled-bg: var(--blue); --bs-btn-disabled-border-color: var(--blue);
-        box-shadow: 0 4px 12px rgba(29, 78, 216, .25);
+        box-shadow: 0 4px 12px rgba(194, 50, 31, .25);
     }
     .btn-secondary {
         --bs-btn-bg: #e2e8f0; --bs-btn-border-color: #e2e8f0; --bs-btn-color: #334155;
-        --bs-btn-hover-bg: #cbd5e1; --bs-btn-hover-border-color: #cbd5e1; --bs-btn-hover-color: #0f172a;
+        --bs-btn-hover-bg: #cbd5e1; --bs-btn-hover-border-color: #cbd5e1; --bs-btn-hover-color: #3b160d;
     }
     .btn-warning { --bs-btn-bg: #f59e0b; --bs-btn-border-color: #f59e0b; --bs-btn-hover-bg: #d97706; --bs-btn-hover-border-color: #d97706; --bs-btn-color: #fff; --bs-btn-hover-color: #fff; }
 
     /* ---------- Form ---------- */
     .form-label { font-weight: 500; color: var(--navy); }
     .form-control, .form-select {
-        border-radius: .65rem; border: 1px solid #cfdcf5; padding: .6rem .85rem;
+        border-radius: .65rem; border: 1px solid #efd3b0; padding: .6rem .85rem;
     }
     .form-control:focus, .form-select:focus {
-        border-color: var(--blue); box-shadow: 0 0 0 .25rem rgba(29, 78, 216, .15);
+        border-color: var(--blue); box-shadow: 0 0 0 .25rem rgba(194, 50, 31, .15);
     }
-    .input-group-text { background: var(--sky); border: 1px solid #cfdcf5; color: var(--blue); border-radius: .65rem 0 0 .65rem; }
+    .input-group-text { background: var(--sky); border: 1px solid #efd3b0; color: var(--blue); border-radius: .65rem 0 0 .65rem; }
     .input-group > .form-control { border-radius: 0 .65rem .65rem 0; }
 
     /* ---------- Tabel ---------- */
-    .table { background: #fff; border-radius: 1rem; box-shadow: 0 4px 18px rgba(29, 78, 216, .08); --bs-table-striped-bg: #f1f6ff; --bs-table-hover-bg: #e3eeff; }
+    .table { background: #fff; border-radius: 1rem; box-shadow: 0 4px 18px rgba(194, 50, 31, .08); --bs-table-striped-bg: #fff6ea; --bs-table-hover-bg: #ffedd5; }
     .table-dark, .table-dark th, .table > .table-dark > tr > th {
         --bs-table-bg: transparent; color: #fff !important; border-color: transparent !important;
         background: linear-gradient(90deg, var(--navy), var(--blue)) !important;
     }
     .table th, .table td { padding: .75rem .9rem; vertical-align: middle; }
-    .table-bordered > :not(caption) > * > * { border-color: #e2ebfa; }
+    .table-bordered > :not(caption) > * > * { border-color: #f6e3cc; }
 
     /* ---------- Alert & badge ---------- */
     .alert { border: 0; border-radius: .9rem; box-shadow: 0 3px 12px rgba(0, 0, 0, .06); }

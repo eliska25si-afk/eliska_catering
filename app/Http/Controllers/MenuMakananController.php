@@ -117,6 +117,20 @@ class MenuMakananController extends Controller
             ->with('success', 'Menu makanan berhasil dihapus.');
     }
 
+    // tombol "Tambah Foto" di tabel data
+    public function storeImages(Request $request, MenuMakanan $menu)
+    {
+        $request->validate([
+            'images'   => 'required|array|max:5',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        $this->saveImages($request, $menu);
+
+        // foto yang baru diupload jadi gambar utama (lihat fotoUrl)
+        return redirect()->route('menu.index')->with('success', 'Foto berhasil ditambahkan.');
+    }
+
     private function saveImages(Request $request, MenuMakanan $menu): void
     {
         if (!$request->hasFile('images')) {
